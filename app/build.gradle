@@ -1,0 +1,54 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+}
+
+android {
+    namespace 'com.qidong.toolkitpacket'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.qidong.toolkitpacket"
+        minSdk 31
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+}
+
+dependencies {
+
+    implementation libs.androidx.core.ktx
+    implementation libs.androidx.appcompat
+    implementation libs.material
+    testImplementation libs.junit
+    androidTestImplementation libs.androidx.junit
+    androidTestImplementation libs.androidx.espresso.core
+    // BaseOkHttpX gitHub地址https://github.com/kongzue/BaseOkHttpX
+    implementation 'com.github.kongzue:BaseOkHttpX:1.2.1'
+    // BaseJson
+    implementation 'com.github.kongzue:BaseJson:1.2.8'
+    // OkHttp
+    implementation 'com.squareup.okhttp3:okhttp:4.9.1'
+    //dialogX  gitHub地址: https://github.com/kongzue/DialogX
+    def dialogx_version = "0.0.49"
+    implementation "com.kongzue.dialogx:DialogX:${dialogx_version}"
+    //BaseFramework  gitHub地址: https://github.com/kongzue/BaseFramework
+    implementation "com.kongzue.baseframework:BaseFramework:7.0.7"
+}
